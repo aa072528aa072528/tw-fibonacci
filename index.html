@@ -7,7 +7,7 @@
     <title>台股斐波那契分析</title>
     <meta name="description" content="台股與 BTC/ETH 斐波那契回撤、流動性共振與支撐壓力分析。製作人：蔡睿杰" />
     <meta name="author" content="蔡睿杰" />
-    <meta name="app-version" content="2026-12-17.31" />
+    <meta name="app-version" content="2026-12-17.32" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -49,47 +49,10 @@ main>section:first-of-type>form input{min-width:0}
     window.__fibCSP=[];window.__fibNetFail={};
     try{window.addEventListener("securitypolicyviolation",function(e){try{window.__fibCSP.push({d:e.violatedDirective||e.effectiveDirective||"",u:String(e.blockedURI||"").slice(0,140),t:Date.now()})}catch(_){}})}catch(_){}
     </script>
-    <script src="assets/snap.js?v=2026121731"></script>
-    <script src="assets/app.js?v=2026121731"></script>
-    <script>
-    (function(){
-      try{
-        // Drop poisoned/oversized screener caches from older builds (null days
-        // cached forever, whole-market maps that blew the storage quota).
-        var drop=[];
-        for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
-          if(k&&(k.indexOf("t86d:")===0||k.indexOf("mi2:")===0||k.indexOf("fib-autoscan:")===0))drop.push(k);}
-        var cutoff=new Date(Date.now()-45*86400000);
-        var cut=cutoff.getFullYear()+String(cutoff.getMonth()+1).padStart(2,"0")+String(cutoff.getDate()).padStart(2,"0");
-        for(var j=0;j<localStorage.length;j++){var kk=localStorage.key(j);if(!kk)continue;
-          var mm=kk.match(/^(?:t86n|mi3):(\d{8})$/);if(mm&&mm[1]<cut)drop.push(kk);
-          var mw=kk.match(/^twse-m:[^:]+:(\d{6})01$/);if(mw&&mw[1]<cut.slice(0,6))drop.push(kk);}
-        drop.forEach(function(k){localStorage.removeItem(k)});
-      }catch(e){}
-      // If a newer build is published, reload once to it instead of staying
-      // on a stale cached page. Guarded to a single attempt per session.
-      try{
-        if(sessionStorage.getItem("fib-vcheck"))return;
-        sessionStorage.setItem("fib-vcheck","1");
-        var cur=(document.querySelector('meta[name="app-version"]')||{}).content||"";
-        setTimeout(function(){
-          var u=new URL(window.location.href);
-          u.searchParams.set("vcheck",String(Date.now()));
-          fetch(u.toString(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(html){
-            if(!html)return;
-            var m=html.match(/<meta name="app-version" content="([^"]+)"/);
-            if(m&&cur&&m[1]!==cur&&html.indexOf("製作人：蔡睿杰")>=0){
-              var u2=new URL(window.location.href);
-              u2.searchParams.delete("vcheck");
-              u2.searchParams.set("v",m[1]);
-              window.location.replace(u2.toString());
-            }
-          }).catch(function(){});
-        },3000);
-      }catch(e){}
-    })();
-    </script>
-    <script src="assets/company.js?v=2026121731"></script>
+    <script src="assets/snap.js?v=2026121732"></script>
+    <script src="assets/app.js?v=2026121732"></script>
+    
+    <script src="assets/company.js?v=2026121732"></script>
     <style id="co-style">
 .co-box{margin-top:6px}
 .co-brief{font-size:13px;line-height:1.6;color:var(--text)}
