@@ -7,7 +7,7 @@
     <title>台股斐波那契分析</title>
     <meta name="description" content="台股與 BTC/ETH 斐波那契回撤、流動性共振與支撐壓力分析。製作人：蔡睿杰" />
     <meta name="author" content="蔡睿杰" />
-    <meta name="app-version" content="2026-12-17.22" />
+    <meta name="app-version" content="2026-12-17.23" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -213,23 +213,6 @@ a.co-title:hover{text-decoration:underline}
       schedule();
     })();
     </script>
-    <script id="dl-script">
-(function(){"use strict";
-if(window.location.protocol==="file:"){var hide=function(){var b=document.getElementById("dl-single");if(b&&b.parentNode)b.parentNode.style.display="none";};hide();new MutationObserver(hide).observe(document.body,{childList:true,subtree:true});return;}
-document.addEventListener("click",function(e){var btn=e.target&&e.target.closest?e.target.closest("#dl-single"):null;if(btn)dl(btn);});
-function ft(u){return fetch(u).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text();});}
-function esc(c){return c.replace(/<\/script/gi,"<\\/script");}
-function dl(btn){var st=document.getElementById("dl-status");if(st)st.textContent="打包中…";btn.disabled=true;
-Promise.all([ft("index.html"),ft("assets/snap.js"),ft("assets/company.js"),ft("assets/app.js")]).then(function(p){
-var html=p[0].replace('<script src="assets/snap.js"><\/script>',"<script>"+esc(p[1])+"<\/script>")
-.replace('<script src="assets/company.js"><\/script>',"<script>"+esc(p[2])+"<\/script>")
-.replace('<script src="assets/app.js"><\/script>',"<script>"+esc(p[3])+"<\/script>");
-var blob=new Blob([html],{type:"text/html;charset=utf-8"});var a=document.createElement("a");
-a.href=URL.createObjectURL(blob);a.download="台股斐波那契分析.html";document.body.appendChild(a);a.click();a.remove();
-setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-if(st)st.textContent="已下載『台股斐波那契分析.html』";
-}).catch(function(err){if(st)st.textContent="下載失敗："+err.message;}).finally(function(){btn.disabled=false;});}
-})();
-</script>
+    
   </body>
 </html>
