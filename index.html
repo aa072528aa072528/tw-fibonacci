@@ -7,7 +7,7 @@
     <title>台股斐波那契分析</title>
     <meta name="description" content="台股與 BTC/ETH 斐波那契回撤、流動性共振與支撐壓力分析。製作人：蔡睿杰" />
     <meta name="author" content="蔡睿杰" />
-    <meta name="app-version" content="2026-12-18.47" />
+    <meta name="app-version" content="2026-12-18.48" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -19,7 +19,8 @@
 :root{--bg:#f0f3fa;--surface:#ffffff;--surface2:#f0f3fa;--text:#131722;--dim:#787b86;--border:#e0e3eb;--accent:#2962ff;--on-accent:#ffffff;--up:#f23645;--down:#089981;--fib:#2962ff;--ext:#7b61ff;--sim:#9c27b0;--grid:#e6e9f0}
 @media (prefers-color-scheme:dark){:root{--bg:#131722;--surface:#1e222d;--surface2:#2a2e39;--text:#d1d4dc;--dim:#787b86;--border:#2a2e39;--accent:#2962ff;--on-accent:#ffffff;--up:#f23645;--down:#089981;--fib:#5b8cff;--ext:#b39dff;--sim:#ce93d8;--grid:#2a2e39}}
 body{background:var(--bg)}
-main{max-width:1440px!important;padding-left:8px!important;padding-right:8px!important}
+html,body{overflow-x:hidden;max-width:100%}
+main{max-width:1440px!important;min-width:0;padding-left:8px!important;padding-right:8px!important}
 @media(min-width:640px){main{padding-left:16px!important;padding-right:16px!important}}
 section[class*="rounded-2xl"]{border-radius:8px!important;border:1px solid var(--border)}
 .tv-loading{min-height:62vh;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-top:8px}
@@ -49,8 +50,8 @@ main>section:first-of-type>form input{min-width:0}
     window.__fibCSP=[];window.__fibNetFail={};
     try{window.addEventListener("securitypolicyviolation",function(e){try{window.__fibCSP.push({d:e.violatedDirective||e.effectiveDirective||"",u:String(e.blockedURI||"").slice(0,140),t:Date.now()})}catch(_){}})}catch(_){}
     </script>
-    <script src="assets/snap.js?v=2026121847"></script>
-    <script src="assets/app.js?v=2026121847"></script>
+    <script src="assets/snap.js?v=2026121848"></script>
+    <script src="assets/app.js?v=2026121848"></script>
     <script>
     (function(){
       try{
@@ -84,7 +85,7 @@ main>section:first-of-type>form input{min-width:0}
       }catch(e){}
     })();
     </script>
-    <script src="assets/company.js?v=2026121847"></script>
+    <script src="assets/company.js?v=2026121848"></script>
     <style id="co-style">
 .co-box{margin-top:6px}
 .co-brief{font-size:13px;line-height:1.6;color:var(--text)}
