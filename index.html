@@ -7,7 +7,7 @@
     <title>台股斐波那契分析</title>
     <meta name="description" content="台股斐波那契回撤分析；BTC/ETH 只看 MVRV Z-score 長波段，低估進場、過熱出貨。製作人：蔡睿杰" />
     <meta name="author" content="蔡睿杰" />
-    <meta name="app-version" content="2026-12-19.71" />
+    <meta name="app-version" content="2026-12-19.72" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -42,6 +42,19 @@ main>section:first-of-type>form input{min-width:0}
 .tv-zoom button:last-child{font-size:12px;font-weight:600}
 .tv-zoom button:disabled{opacity:.35}
 </style>
+  <meta name="copyright" content="© 蔡睿杰。未經授權，禁止複製、轉載或挪用本工具。" />
+  <style id="fib-guard">
+/* Anti-copy deterrents: raise the bar for casual grabbing; inputs stay usable. */
+html,body{-webkit-touch-callout:none}
+body{-webkit-user-select:none;user-select:none}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,canvas,svg{-webkit-user-drag:none;user-drag:none}
+body::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='260'%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' transform='rotate(-24 190 130)' font-family='sans-serif' font-size='19' font-weight='700' fill='%23787b86' fill-opacity='0.055'%3E%C2%A9 %E8%94%A1%E7%9D%BF%E5%82%91 %C2%B7 %E7%A6%81%E6%AD%A2%E8%BD%89%E8%BC%89%3C/text%3E%3C/svg%3E");background-size:380px 260px}
+#fib-guard-toast{position:fixed;left:50%;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,8px);z-index:9999;max-width:calc(100vw - 32px);padding:9px 14px;border-radius:999px;background:rgba(19,23,34,.92);color:#fff;font-size:13px;font-weight:600;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+#fib-guard-toast.show{opacity:1;transform:translate(-50%,0)}
+@media print{body::after{position:fixed}}
+  </style>
+  
 </head>
   <body>
     <div id="root"></div>
@@ -50,8 +63,8 @@ main>section:first-of-type>form input{min-width:0}
     window.__fibCSP=[];window.__fibNetFail={};
     try{window.addEventListener("securitypolicyviolation",function(e){try{window.__fibCSP.push({d:e.violatedDirective||e.effectiveDirective||"",u:String(e.blockedURI||"").slice(0,140),t:Date.now()})}catch(_){}})}catch(_){}
     </script>
-    <script src="assets/snap.js?v=2026121971"></script>
-    <script src="assets/app.js?v=2026121971"></script>
+    <script src="assets/snap.js?v=2026121972"></script>
+    <script src="assets/app.js?v=2026121972"></script>
     <script>
     (function(){
       try{
@@ -85,7 +98,7 @@ main>section:first-of-type>form input{min-width:0}
       }catch(e){}
     })();
     </script>
-    <script src="assets/company.js?v=2026121971"></script>
+    <script src="assets/company.js?v=2026121972"></script>
     <style id="co-style">
 .co-box{margin-top:6px}
 .co-brief{font-size:13px;line-height:1.6;color:var(--text)}
