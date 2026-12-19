@@ -7,7 +7,7 @@
     <title>台股斐波那契分析</title>
     <meta name="description" content="台股斐波那契回撤分析；BTC/ETH 只看 MVRV Z-score 長波段，低估進場、過熱出貨。製作人：蔡睿杰" />
     <meta name="author" content="蔡睿杰" />
-    <meta name="app-version" content="2026-12-19.68" />
+    <meta name="app-version" content="2026-12-19.69" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -50,8 +50,8 @@ main>section:first-of-type>form input{min-width:0}
     window.__fibCSP=[];window.__fibNetFail={};
     try{window.addEventListener("securitypolicyviolation",function(e){try{window.__fibCSP.push({d:e.violatedDirective||e.effectiveDirective||"",u:String(e.blockedURI||"").slice(0,140),t:Date.now()})}catch(_){}})}catch(_){}
     </script>
-    <script src="assets/snap.js?v=2026121968"></script>
-    <script src="assets/app.js?v=2026121968"></script>
+    <script src="assets/snap.js?v=2026121969"></script>
+    <script src="assets/app.js?v=2026121969"></script>
     <script>
     (function(){
       try{
@@ -85,7 +85,7 @@ main>section:first-of-type>form input{min-width:0}
       }catch(e){}
     })();
     </script>
-    <script src="assets/company.js?v=2026121968"></script>
+    <script src="assets/company.js?v=2026121969"></script>
     <style id="co-style">
 .co-box{margin-top:6px}
 .co-brief{font-size:13px;line-height:1.6;color:var(--text)}
@@ -234,6 +234,8 @@ a.co-title:hover{text-decoration:underline}
 .mv-table td{padding:4px 6px;border-top:1px solid var(--grid);vertical-align:top;line-height:1.5}
 .mv-table td:first-child{white-space:nowrap;font-weight:700}
 .mv-note{margin-top:6px;font-size:11px;line-height:1.6;color:var(--dim)}
+.mv-suggest{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--surface2);font-size:15px;font-weight:800;line-height:1.6;color:var(--text)}
+.mv-suggest .mv-sug-detail{display:block;font-size:12.5px;font-weight:600;color:var(--dim)}
     </style>
     <script>
     (function(){
@@ -255,12 +257,12 @@ a.co-title:hover{text-decoration:underline}
       }
       function zoneTable(){
         var rows=[
-          ["Z < 0","低估區","定投分時進：每週一筆、每筆加約25%倉位，約4週打滿"],
-          ["0 – 1","偏低累積區","分批加倉至半倉；已半倉以上抱住不減倉"],
+          ["Z < 0","低估區","定投進7成：每週一筆、約4週至7成"],
+          ["0 – 1","偏低累積區","加剩下3成至滿倉；空手等 Z<0 先定投7成"],
           ["1 – 2.5","中性區","持有不動作：有倉抱住、空手等待"],
-          ["2.5 – 4","貪婪／偏高區","停止加倉、不追高，先出一半"],
-          ["4 – 6","過熱區","分批出：每週賣剩餘一半；離開過熱區（Z<4）剩餘全清"],
-          ["> 6","極端過熱區","分批出：每週賣剩餘一半；離開過熱區剩餘全清、不放空現貨"]
+          ["2.5 – 4","貪婪／偏高區","停止加倉、不追高，出3成、留7成"],
+          ["4 – 6","過熱區","分批出剩下7成：每週賣剩餘一半；離開過熱區（Z<4）剩餘全清"],
+          ["> 6","極端過熱區","分批出剩下7成：每週賣剩餘一半；離開過熱區剩餘全清、不放空現貨"]
         ];
         var html='<table class="mv-table">';
         for(var i=0;i<rows.length;i++)html+='<tr><td>'+rows[i][0]+'</td><td>'+rows[i][1]+'</td><td>'+rows[i][2]+'</td></tr>';
@@ -290,8 +292,36 @@ a.co-title:hover{text-decoration:underline}
         html+='<p class="mv-advice">'+zn.advice+'</p>';
         if(om)html+='<p class="mv-other">'+other+' Z-score '+om.z.toFixed(2)+'（'+(window.__mvrvZone?window.__mvrvZone(om.z).label:"")+'，'+om.date+'）</p>';
         html+='<details><summary>區間怎麼用（倉位標準對照）</summary>'+zoneTable()+
-          '<p class="mv-note">Z＝（市值－實現市值）÷歷史標準差。負值＝多數人套牢（熊市底部一帶），高值＝獲利盤擁擠（週期高點一帶）。振幅逐週期縮小，Z≥4 可能多年不出現，2.5–4 先出一半是實際減倉段。不看非波，下跌不止損。</p></details>';
+          '<p class="mv-note">Z＝（市值－實現市值）÷歷史標準差。負值＝多數人套牢（熊市底部一帶），高值＝獲利盤擁擠（週期高點一帶）。振幅逐週期縮小，Z≥4 可能多年不出現，2.5–4 出3成是實際減倉段。不看非波，下跌不止損。</p></details>';
         box.innerHTML=html;
+      }
+      function suggestOf(z){
+        if(z<0)return{act:"買進",col:"#067647",detail:"Z<0 定投7成"};
+        if(z<1)return{act:"買進",col:"#067647",detail:"0–1 加剩下3成至滿倉"};
+        if(z<2.5)return{act:"持有",col:"var(--dim)",detail:"1–2.5 不動作，有倉抱住"};
+        if(z<4)return{act:"賣出",col:"#f04438",detail:"2.5–4 出3成、留7成"};
+        return{act:"賣出",col:"#f04438",detail:"Z≥4 分批出剩下7成，離開過熱全清"};
+      }
+      function syncSuggest(){
+        var heads=document.querySelectorAll("h2"),sec=null;
+        for(var i=0;i<heads.length;i++){
+          if((heads[i].textContent||"").trim()==="MVRV 長波段策略"){sec=heads[i].parentNode;break;}
+        }
+        var el=document.querySelector(".mv-suggest");
+        if(!sec||!lastCode){if(el)el.remove();return;}
+        var parts=[],detail="";
+        ["BTC","ETH"].forEach(function(cd){
+          var mv=data[cd];
+          if(mv===undefined){parts.push(cd+" 建議：抓取中…");return;}
+          if(!mv){parts.push(cd+" 建議：MVRV 抓不到，無法判定");return;}
+          var s=suggestOf(mv.z);
+          parts.push(cd+' 建議：<span style="color:'+s.col+'">'+s.act+"</span>（Z "+mv.z.toFixed(2)+"）");
+          if(cd===lastCode)detail=s.detail+"；下跌不止損。";
+        });
+        var html=parts.join("　・　")+(detail?'<span class="mv-sug-detail">'+lastCode+"："+detail+"</span>":"");
+        if(!el){el=document.createElement("p");el.className="mv-suggest";}
+        if(el.parentNode!==sec)sec.appendChild(el);
+        if(el.innerHTML!==html)el.innerHTML=html;
       }
       function load(code){
         if(!window.__mvrvGet)return;
@@ -300,8 +330,8 @@ a.co-title:hover{text-decoration:underline}
           data[cd]=undefined;
           window.__mvrvGet(cd).then(function(mv){
             data[cd]=mv||null;
-            if(lastCode)render(lastCode);
-          }).catch(function(){data[cd]=null;if(lastCode)render(lastCode);});
+            if(lastCode){render(lastCode);syncSuggest();}
+          }).catch(function(){data[cd]=null;if(lastCode){render(lastCode);syncSuggest();}});
         });
       }
       function currentCode(){
@@ -315,13 +345,14 @@ a.co-title:hover{text-decoration:underline}
       function sync(){
         scheduled=false;
         var cur=currentCode();
-        if(!cur){if(box&&box.isConnected)box.remove();lastCode=null;return;}
+        if(!cur){if(box&&box.isConnected)box.remove();lastCode=null;syncSuggest();return;}
         if(!box){box=document.createElement("div");box.className="mv-box";}
         var anchor=document.querySelector(".co-box")||cur.h1;
         if(box.previousElementSibling!==anchor&&anchor.parentNode){
           anchor.parentNode.insertBefore(box,anchor.nextSibling);
         }
         if(cur.code!==lastCode){lastCode=cur.code;load(cur.code);render(cur.code);}
+        syncSuggest();
       }
       function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(sync);}
       new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true});
