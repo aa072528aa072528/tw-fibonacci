@@ -7,7 +7,7 @@
     <title>台股斐波那契分析</title>
     <meta name="description" content="台股與 BTC/ETH 斐波那契回撤、流動性共振與支撐壓力分析。製作人：蔡睿杰" />
     <meta name="author" content="蔡睿杰" />
-    <meta name="app-version" content="2026-12-19.63" />
+    <meta name="app-version" content="2026-12-19.64" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -50,8 +50,8 @@ main>section:first-of-type>form input{min-width:0}
     window.__fibCSP=[];window.__fibNetFail={};
     try{window.addEventListener("securitypolicyviolation",function(e){try{window.__fibCSP.push({d:e.violatedDirective||e.effectiveDirective||"",u:String(e.blockedURI||"").slice(0,140),t:Date.now()})}catch(_){}})}catch(_){}
     </script>
-    <script src="assets/snap.js?v=2026121963"></script>
-    <script src="assets/app.js?v=2026121963"></script>
+    <script src="assets/snap.js?v=2026121964"></script>
+    <script src="assets/app.js?v=2026121964"></script>
     <script>
     (function(){
       try{
@@ -85,7 +85,7 @@ main>section:first-of-type>form input{min-width:0}
       }catch(e){}
     })();
     </script>
-    <script src="assets/company.js?v=2026121963"></script>
+    <script src="assets/company.js?v=2026121964"></script>
     <style id="co-style">
 .co-box{margin-top:6px}
 .co-brief{font-size:13px;line-height:1.6;color:var(--text)}
@@ -237,7 +237,7 @@ a.co-title:hover{text-decoration:underline}
     </style>
     <script>
     (function(){
-      // MVRV Z-score panel for BTC/ETH (2026-12-19): add/trim reference only.
+      // MVRV Z-score panel for BTC/ETH (2026-12-19): position standard — Z<0 large entry, Z>=4 full exit.
       var lastCode=null,box=null,scheduled=false,data={};
       var SEG=[[-1,0,"#067647"],[0,1,"#12b76a"],[1,2.5,"#98a2b3"],[2.5,4,"#f79009"],[4,6,"#f04438"],[6,7.5,"#b42318"]];
       function zoneColor(z){for(var i=0;i<SEG.length;i++){if(z<SEG[i][1])return SEG[i][2];}return SEG[SEG.length-1][2];}
@@ -255,12 +255,12 @@ a.co-title:hover{text-decoration:underline}
       }
       function zoneTable(){
         var rows=[
-          ["Z < 0","低估區","加倉參考偏積極：分批佈局／慢慢買回；仍等斐波關鍵點位反應，不單獨抄底"],
-          ["0 – 1","偏低累積區","可分批加倉，配合關鍵點位慢慢佈局；減倉不急"],
-          ["1 – 2.5","中性區","照原策略，MVRV 不提供加減倉理由"],
-          ["2.5 – 4","偏高區","減少加倉、不追高；出貨訊號出現時優先高點出一半"],
-          ["4 – 6","高估區","減倉參考：高點出一半優先，賣款跌20%／再跌10%慢慢買回"],
-          ["> 6","極端過熱區","強烈減倉參考，不加倉；留核心倉，不全賣"]
+          ["Z < 0","低估區","大幅進場：主力倉位分批打入／賣款大幅買回；斐波反應只挑分批進場點"],
+          ["0 – 1","偏低累積區","分批加倉累積，配合關鍵點位慢慢佈局；不減倉"],
+          ["1 – 2.5","中性區","照原策略持有，MVRV 不觸發大幅進場或出清"],
+          ["2.5 – 4","偏高區","停止加倉、不追高，先出一半警戒"],
+          ["4 – 6","過熱區","全數出清，不留核心倉；等 Z<0 低估區再大幅進場"],
+          ["> 6","極端過熱區","全數出清，不留核心倉、不放空現貨"]
         ];
         var html='<table class="mv-table">';
         for(var i=0;i<rows.length;i++)html+='<tr><td>'+rows[i][0]+'</td><td>'+rows[i][1]+'</td><td>'+rows[i][2]+'</td></tr>';
@@ -269,15 +269,15 @@ a.co-title:hover{text-decoration:underline}
       function render(code){
         var mv=data[code],other=code==="BTC"?"ETH":"BTC",om=data[other];
         var name=code==="BTC"?"比特幣":"乙太幣";
-        if(mv===undefined){box.innerHTML='<div class="mv-head"><span class="mv-title">MVRV Z-score 加減倉參考</span><span class="mv-meta">抓取中…</span></div>';return;}
+        if(mv===undefined){box.innerHTML='<div class="mv-head"><span class="mv-title">MVRV Z-score 倉位標準</span><span class="mv-meta">抓取中…</span></div>';return;}
         if(!mv){
-          box.innerHTML='<div class="mv-head"><span class="mv-title">MVRV Z-score 加減倉參考</span></div>'+
-            '<p class="mv-line">暫時抓不到（CoinMetrics／BGeometrics 無回應），不以假資料代替；加減倉先照原策略：低點佈局、高點出一半慢慢買回、不止損。</p>';
+          box.innerHTML='<div class="mv-head"><span class="mv-title">MVRV Z-score 倉位標準</span></div>'+
+            '<p class="mv-line">暫時抓不到（CoinMetrics／BGeometrics 無回應），無法判定 MVRV 倉位標準，不以假資料代替；先照原策略低點佈局、高點出一半慢慢買回、不止損，等抓到再依低估大幅進場／過熱全數出清執行。</p>';
           return;
         }
         var zn=window.__mvrvZone?window.__mvrvZone(mv.z):{label:"",advice:""};
         var col=zoneColor(mv.z);
-        var html='<div class="mv-head"><span class="mv-title">'+code+' '+name+' MVRV Z-score 加減倉參考</span>'+
+        var html='<div class="mv-head"><span class="mv-title">'+code+' '+name+' MVRV Z-score 倉位標準</span>'+
           '<span class="mv-z" style="color:'+col+'">'+mv.z.toFixed(2)+'</span>'+
           '<span class="mv-badge" style="background:'+col+'">'+zn.label+'</span>'+
           '<span class="mv-meta">'+mv.date+' · '+mv.src+'</span></div>';
@@ -289,8 +289,8 @@ a.co-title:hover{text-decoration:underline}
         }
         html+='<p class="mv-advice">'+zn.advice+'</p>';
         if(om)html+='<p class="mv-other">'+other+' Z-score '+om.z.toFixed(2)+'（'+(window.__mvrvZone?window.__mvrvZone(om.z).label:"")+'，'+om.date+'）</p>';
-        html+='<details><summary>區間怎麼用（加倉／減倉對照）</summary>'+zoneTable()+
-          '<p class="mv-note">Z-score＝（市值－實現市值）÷市值歷史標準差，看全市場平均成本與現價的差距：負值代表多數人套牢、歷史熊市底部一帶，高值代表獲利盤擁擠、週期高點一帶。振幅逐週期縮小（BTC 峰值 2017約10.1、2021約7.2、2024–25約3.1–3.4；ETH 峰值較低，2021約4.9、2024–25約1.4，同樣 Z 值對 ETH 代表更熱），所以區間只作倉位參考：低區偏加倉、高區偏減倉，不當進場門檻、不止損，進場仍看斐波 0.618/0.5 關鍵點位反應，核心倉不全賣。</p></details>';
+        html+='<details><summary>區間怎麼用（倉位標準對照）</summary>'+zoneTable()+
+          '<p class="mv-note">Z-score＝（市值－實現市值）÷市值歷史標準差，看全市場平均成本與現價的差距：負值代表多數人套牢、歷史熊市底部一帶，高值代表獲利盤擁擠、週期高點一帶。振幅逐週期縮小（BTC 峰值 2017約10.1、2021約7.2、2024–25約3.1–3.4；ETH 峰值較低，2021約4.9、2024–25約1.4，同樣 Z 值對 ETH 代表更熱）。倉位標準：Z<0 低估區大幅進場（斐波 0.618/0.5 反應只挑分批進場點）、2.5–4 先出一半警戒、Z≥4 過熱區全數出清不留核心倉；下跌不止損。振幅縮小下 Z≥4 可能多年不出現，2.5–4 先出一半是實際先行的減倉段。</p></details>';
         box.innerHTML=html;
       }
       function load(code){
