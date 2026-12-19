@@ -7,7 +7,7 @@
     <title>台股斐波那契分析</title>
     <meta name="description" content="台股斐波那契回撤分析；BTC/ETH 只看 MVRV Z-score 長波段，低估進場、過熱出貨。製作人：蔡睿杰" />
     <meta name="author" content="蔡睿杰" />
-    <meta name="app-version" content="2026-12-19.72" />
+    <meta name="app-version" content="2026-12-19.73" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -49,12 +49,65 @@ html,body{-webkit-touch-callout:none}
 body{-webkit-user-select:none;user-select:none}
 input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 img,canvas,svg{-webkit-user-drag:none;user-drag:none}
-body::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='260'%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' transform='rotate(-24 190 130)' font-family='sans-serif' font-size='19' font-weight='700' fill='%23787b86' fill-opacity='0.055'%3E%C2%A9 %E8%94%A1%E7%9D%BF%E5%82%91 %C2%B7 %E7%A6%81%E6%AD%A2%E8%BD%89%E8%BC%89%3C/text%3E%3C/svg%3E");background-size:380px 260px}
+body::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='260'%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' transform='rotate(-24 190 130)' font-family='sans-serif' font-size='19' font-weight='700' fill='%23787b86' fill-opacity='0.055'%3E%C2%A9 %E8%94%A1%E7%9D%BF%E6%9D%B0 %C2%B7 %E7%A6%81%E6%AD%A2%E8%BD%89%E8%BC%89%3C/text%3E%3C/svg%3E");background-size:380px 260px}
 #fib-guard-toast{position:fixed;left:50%;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,8px);z-index:9999;max-width:calc(100vw - 32px);padding:9px 14px;border-radius:999px;background:rgba(19,23,34,.92);color:#fff;font-size:13px;font-weight:600;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
 #fib-guard-toast.show{opacity:1;transform:translate(-50%,0)}
 @media print{body::after{position:fixed}}
   </style>
-  
+  <script>
+  (function(){
+    var lastToast=0;
+    function editable(t){
+      return !!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"]'));
+    }
+    function toast(){
+      var now=Date.now();
+      if(now-lastToast<1600)return;
+      lastToast=now;
+      var el=document.getElementById('fib-guard-toast');
+      if(!el){
+        el=document.createElement('div');
+        el.id='fib-guard-toast';
+        el.setAttribute('role','status');
+        el.textContent='© 蔡睿杰 · 本工具禁止未經授權複製或轉載';
+        document.body.appendChild(el);
+      }
+      el.classList.add('show');
+      clearTimeout(el._fibGuardTimer);
+      el._fibGuardTimer=setTimeout(function(){el.classList.remove('show');},2200);
+    }
+    function block(e,showToast){
+      e.preventDefault();
+      e.stopPropagation();
+      if(showToast&&document.body)toast();
+      return false;
+    }
+    document.addEventListener('contextmenu',function(e){
+      if(!editable(e.target))return block(e,true);
+    },true);
+    document.addEventListener('selectstart',function(e){
+      if(!editable(e.target))return block(e,false);
+    },true);
+    ['copy','cut'].forEach(function(type){
+      document.addEventListener(type,function(e){
+        if(!editable(e.target))return block(e,true);
+      },true);
+    });
+    document.addEventListener('dragstart',function(e){return block(e,false);},true);
+    document.addEventListener('keydown',function(e){
+      var key=(e.key||'').toLowerCase();
+      var mod=e.ctrlKey||e.metaKey;
+      var devtools=key==='f12'||(mod&&e.shiftKey&&['i','j','c','k'].indexOf(key)>=0);
+      var grab=mod&&!e.shiftKey&&!e.altKey&&['u','s'].indexOf(key)>=0;
+      var copyKeys=mod&&!e.shiftKey&&!e.altKey&&['c','x','a'].indexOf(key)>=0&&!editable(e.target);
+      if(devtools||grab||copyKeys)return block(e,true);
+    },true);
+    try{
+      console.log('%c© 蔡睿杰','font-size:20px;font-weight:700;color:#2962ff');
+      console.log('%c本工具未經授權禁止複製、轉載或挪用。','font-size:13px;color:#f23645');
+    }catch(_){}
+  })();
+  </script>
 </head>
   <body>
     <div id="root"></div>
@@ -63,8 +116,8 @@ body::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;b
     window.__fibCSP=[];window.__fibNetFail={};
     try{window.addEventListener("securitypolicyviolation",function(e){try{window.__fibCSP.push({d:e.violatedDirective||e.effectiveDirective||"",u:String(e.blockedURI||"").slice(0,140),t:Date.now()})}catch(_){}})}catch(_){}
     </script>
-    <script src="assets/snap.js?v=2026121972"></script>
-    <script src="assets/app.js?v=2026121972"></script>
+    <script src="assets/snap.js?v=2026121973"></script>
+    <script src="assets/app.js?v=2026121973"></script>
     <script>
     (function(){
       try{
@@ -98,7 +151,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;b
       }catch(e){}
     })();
     </script>
-    <script src="assets/company.js?v=2026121972"></script>
+    <script src="assets/company.js?v=2026121973"></script>
     <style id="co-style">
 .co-box{margin-top:6px}
 .co-brief{font-size:13px;line-height:1.6;color:var(--text)}
